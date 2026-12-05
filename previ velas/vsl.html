@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Imagem e Vídeo Responsivo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: linear-gradient(
+        135deg,
+        #5688f5,
+        #c9a9f5,
+        #83c8f5
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+}
+
+.conteudo {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* IMAGEM ACIMA DO VÍDEO */
+.imagem-topo {
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.imagem-topo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* VÍDEO */
+.video-container {
+    width: 100%;
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        align-items: center;
+    }
+
+    .conteudo {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .imagem-topo {
+        margin-bottom: 10px;
+    }
+}
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+    body {
+        padding: 20px;
+    }
+
+    .conteudo {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="conteudo">
+
+    <!-- IMAGEM ACIMA DO VÍDEO -->
+    <div class="imagem-topo">
+        <img
+            src="d2.png"
+            alt="Imagem acima do vídeo"
+        >
+    </div>
+
+    <!-- PLAYER DE VÍDEO -->
+    <div class="video-container">
+
+        <!-- vslTub Player -->
+<script src="https://app.vsltub.com/player.js" data-vsltub="W0CwuWhsa" async nowprocket data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-noptimize="1"></script>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+</html>
+

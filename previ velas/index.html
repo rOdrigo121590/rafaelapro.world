@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdf4ff" />
+    <meta name="description" content="Método Artesana de Liberdad — quiz de velas aromáticas." />
+    <title>Método Artesana de Liberdad · Quiz</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg: #fdf4ff;
+        --ink: #18181b;
+        --muted: #2d2d33;
+        --accent: #f97316;
+        --green: #17a34a;
+        --green-dark: #0e9542;
+        --line: #e4dce6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--muted);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      body {
+        overflow-x: hidden;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .app {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        padding: 10px 12px 8px;
+      }
+
+      .top {
+        display: grid;
+        gap: 7px;
+        flex: 0 0 auto;
+      }
+
+      .logo {
+        width: 80px;
+        height: 74px;
+        object-fit: contain;
+        margin: 0 auto;
+      }
+
+      .progress {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(249, 115, 22, .1);
+        overflow: hidden;
+        margin: 0;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        border-radius: inherit;
+        transition: width .7s ease;
+      }
+
+      .content {
+        width: 100%;
+        max-width: 28rem;
+        margin: 0 auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 16px;
+        padding: 16px 0 30px;
+      }
+
+      .hero {
+        animation: appear .5s ease;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .hero h1,
+      .hero h2,
+      .quiz h2,
+      .result h2 {
+        color: var(--ink);
+        line-height: 1.1;
+        margin: 0;
+        font-weight: 800;
+      }
+
+      .hero h1 {
+        font-size: clamp(29px, 8vw, 34px);
+        letter-spacing: -.03em;
+      }
+
+      .hero h2 {
+        font-size: 20px;
+      }
+
+      .hero p,
+      .result p {
+        margin: 0;
+        text-align: center;
+      }
+
+      strong {
+        color: var(--ink);
+      }
+
+      strong.green {
+        color: #008a00;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .gallery img {
+        width: 100%;
+        aspect-ratio: 1 / .88;
+        object-fit: cover;
+        border: 1px solid #ded9df;
+        border-radius: 9px;
+      }
+
+      .spacer {
+        height: 2px;
+      }
+
+      .quiz {
+        gap: 14px;
+        padding-top: 30px;
+        animation: appear .45s ease;
+      }
+
+      .quiz h2 {
+        text-align: center;
+        font-size: clamp(29px, 8vw, 43px);
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+
+      .options {
+        display: grid;
+        gap: 14px;
+      }
+
+      .option {
+        appearance: none;
+        width: 100%;
+        border: 2px solid #efb27f;
+        border-radius: 28px;
+        background: #fdebee;
+        color: var(--ink);
+        min-height: 112px;
+        padding: 20px 18px;
+        text-align: left;
+        font: 800 clamp(17px, 5.3vw, 22px)/1.28 Inter, sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        cursor: pointer;
+        transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      }
+
+      .option:hover,
+      .option:focus-visible {
+        border-color: var(--accent);
+        background: #fff1f1;
+        outline: none;
+        transform: translateY(-1px);
+      }
+
+      .option.selected {
+        background: #fff0e5;
+        border-color: var(--accent);
+        color: #3e1d06;
+        box-shadow: inset 4px 0 0 var(--accent);
+      }
+
+      .emoji {
+        font-size: 32px;
+        line-height: 1;
+        min-width: 38px;
+        text-align: center;
+      }
+
+      .primary {
+        position: relative;
+        width: 100%;
+        border: 0;
+        color: #fff;
+        background: var(--green);
+        border-radius: 15px;
+        min-height: 58px;
+        padding: 12px 18px;
+        font: 700 16px Inter, sans-serif;
+        cursor: pointer;
+        box-shadow: 0 7px 0 var(--green-dark);
+        transition: .15s ease;
+        animation: pulse 1.8s infinite;
+      }
+
+      .primary:hover {
+        background: #2eac5c;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 0 var(--green-dark);
+      }
+
+      .primary:focus-visible {
+        outline: 3px solid rgba(249, 115, 22, .45);
+        outline-offset: 3px;
+      }
+
+      .primary:active {
+        transform: translateY(3px);
+        box-shadow: 0 4px 0 var(--green-dark);
+      }
+
+      .result {
+        gap: 15px;
+        animation: appear .45s ease;
+      }
+
+      .result h2 {
+        font-size: clamp(22px, 6vw, 25px);
+        text-align: center;
+      }
+
+      .result img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        object-fit: contain;
+      }
+
+      .bullet-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .bullet {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .mini-title {
+        font-size: 20px !important;
+      }
+
+      .footer {
+        max-width: 28rem;
+        width: 100%;
+        margin: auto auto 0;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.35;
+        color: #6b7280;
+        padding: 8px 0 2px;
+      }
+
+      .footer a {
+        color: inherit;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 7px 0 var(--green-dark), 0 0 0 0 rgba(23, 163, 74, .25);
+        }
+
+        50% {
+          box-shadow: 0 7px 0 var(--green-dark), 0 0 0 7px rgba(23, 163, 74, 0);
+        }
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (min-width: 700px) {
+        .app {
+          padding: 16px 20px 10px;
+        }
+
+        .content {
+          padding-top: 28px;
+        }
+
+        .gallery {
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="app" class="app"></main>
+
+    <script>
+      const logo = 'https://media.inlead.cloud/uploads/39360/2025-11-24/md-b077o-ca668442-de82-4c77-b4e5-b83c96f49628-removebg-preview.png';
+
+      const vslUrl = 'vsl -2.html';
+
+      const candleImages = [
+        {
+          src: 'https://media.inlead.cloud/uploads/39360/2025-11-24/lg-VBwX8-design-sem-nome.png',
+          alt: 'Estampa geométrica em velas decorativas'
+        },
+        {
+          src: 'https://media.inlead.cloud/uploads/39360/2025-11-24/lg-Jo3pX-design-sem-nome-7.png',
+          alt: 'Estampa dourada em vela aromática no copo'
+        },
+        {
+          src: 'https://media.inlead.cloud/uploads/39360/2025-11-24/lg-9CD3C-design-sem-nome-2.png',
+          alt: 'Estampa religiosa em velas artesanais'
+        },
+        {
+          src: 'https://media.inlead.cloud/uploads/39360/2025-11-24/lg-XychU-design-sem-nome-6.png',
+          alt: 'Estampa de leão em velas decorativas'
+        }
+      ];
+
+      const questions = [
+        {
+          title: '¿Ya trabajas con velas aromáticas o algo relacionado con artesanía? 🤩',
+          options: [
+            ['🤩', 'Sí, soy artesana profesional'],
+            ['😊', 'Sí, lo hago como hobby o para complementar mi ingreso'],
+            ['😉', 'No, pero quiero aprender y ganar dinero'],
+            ['😔', 'Solo quiero aprender a hacerlas']
+          ]
+        },
+        {
+          title: '¿Tienes hijos?',
+          options: [
+            ['🤰🏻', 'Estoy esperando'],
+            ['👶🏻', 'Sí, pequeños'],
+            ['🧒🏻', 'Sí, mayores'],
+            ['🚫', 'No tengo hijos']
+          ]
+        },
+        {
+          title: '¿En qué tipo de región vives actualmente?',
+          options: [
+            ['🏙', 'Ciudad grande (capital o metrópolis)'],
+            ['🌆', 'Ciudad mediana'],
+            ['🏘', 'Ciudad pequeña o pueblo'],
+            ['🌄', 'Zona rural']
+          ]
+        },
+        {
+          title: 'Actualmente, ¿trabajas o estudias?',
+          options: [
+            ['💼', 'Trabajo'],
+            ['📝', 'Estudio'],
+            ['🙏🏻', 'Ambos'],
+            ['🚫', 'Ninguno de los dos']
+          ]
+        },
+        {
+          title: '¿En cuál de estas situaciones te ves hoy? 🔎',
+          options: [
+            ['😪', 'Trabajando mucho y ganando poco'],
+            ['❓', 'Sin una profesión definida'],
+            ['💸', 'Buscando algo que me dé libertad e ingreso extra'],
+            ['😔', 'Insatisfecha y queriendo un cambio de vida']
+          ]
+        },
+        {
+          title: '¿Cuál es tu nivel de experiencia con velas aromáticas?',
+          options: [
+            ['😅', 'No tengo idea de por dónde empezar'],
+            ['👀', 'Ya he visto cómo se hacen, pero nunca lo intenté'],
+            ['🕯️', 'Ya hice algunas velas, pero todavía me siento principiante'],
+            ['💪🏻', 'Tengo práctica, pero quiero aprender técnicas profesionales']
+          ]
+        },
+        {
+          title: 'Si generaras alrededor de US$ 3.000 al mes con velas… ¿qué sería lo primero que harías con ese dinero?',
+          options: [
+            ['🏃🏻‍♀️', 'Renunciaría a mi empleo actual'],
+            ['🕯️', 'Montaría mi propio taller de velas'],
+            ['👨‍👩‍👧‍👦', 'Ayudaría a mi familia'],
+            ['🌟', 'Cumpliría un sueño que llevo tiempo postergando']
+          ]
+        },
+        {
+          title: '¿En qué etapa de tu vida sientes que estás ahora mismo?',
+          options: [
+            ['🚀', 'Estoy empezando a construir mi independencia'],
+            ['🔒', 'Quiero tener algo solo mío y no depender de nadie'],
+            ['✨', 'Estoy en una fase de reinicio, quiero cambiar mi vida'],
+            ['💼', 'Ya logré algunas cosas, pero ahora quiero más libertad']
+          ]
+        }
+      ];
+
+      let screen = 'intro';
+      let step = 0;
+      let selected = null;
+
+      const app = document.querySelector('#app');
+
+      function header(progress = 5) {
+        return `
+          <header class="top">
+            <img
+              class="logo"
+              src="${logo}"
+              alt="Método Artesana de Liberdad"
+            >
+
+            <div
+              class="progress"
+              role="progressbar"
+              aria-label="Progreso del cuestionario"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="${progress}"
+            >
+              <span style="width:${progress}%"></span>
+            </div>
+          </header>
+        `;
+      }
+
+      function footer() {
+        return `
+          <footer class="footer">
+            © 2026 - Criado via
+            <a
+              href="https://inlead.digital"
+              target="_blank"
+              rel="noreferrer"
+            >
+              inlead.digital
+            </a>
+            <span aria-hidden="true">|</span>
+            Central de anúncios
+          </footer>
+        `;
+      }
+
+      function intro() {
+        return `
+          ${header(5)}
+
+          <section class="content hero">
+            <div class="center">
+              <h1>¡Felicidades!</h1>
+              <h2>Has sido seleccionada. 🎉</h2>
+            </div>
+
+            <p>
+              Fuiste una de las pocas mujeres elegidas para recibir —
+              <strong class="green">100% gratis</strong> —
+              una beca de estudios en el
+              <strong>Método Artesana de Liberdad</strong>,
+              la escuela de velas aromáticas más completa de México.
+            </p>
+
+            <p>
+              En el Método Artesana de Liberdad, las alumnas aprenden,
+              en los primeros <strong>10 días de clases</strong>,
+              a crear las velas aromáticas que más se venden en tiendas
+              y redes sociales… como todas estas: ⬇️
+            </p>
+
+            <div
+              class="gallery"
+              aria-label="Todos los modelos de velas aromáticas"
+            >
+              ${candleImages
+                .map(
+                  ({ src, alt }) => `
+                    <img
+                      src="${src}"
+                      alt="${alt}"
+                      loading="eager"
+                      decoding="async"
+                    >
+                  `
+                )
+                .join('')}
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="center">
+              <h2>Y no termina ahí…</h2>
+            </div>
+
+            <p>
+              También aprenderás el
+              <strong>Método Ventas Rápidas</strong>,
+              que ya ayudó a más de 600 mujeres a ganar más de
+              <strong class="green">$ 3.000 por mes</strong>…
+              trabajando desde casa… y comenzando desde cero.
+            </p>
+
+            <p>
+              Esta oportunidad solo existe gracias a una alianza con la
+              <strong>Fundación Mujeres Emprendedoras</strong>,
+              una institución que está patrocinando todas las becas de estudio.
+            </p>
+
+            <button
+              class="primary"
+              type="button"
+              data-action="start"
+            >
+              Continuar
+            </button>
+          </section>
+
+          ${footer()}
+        `;
+      }
+
+      function quiz() {
+        const question = questions[step];
+        const progress = Math.round(
+          ((step + 1) / (questions.length + 1)) * 100
+        );
+
+        return `
+          ${header(progress)}
+
+          <section class="content quiz">
+            <h2>${question.title}</h2>
+
+            <div
+              class="options"
+              role="group"
+              aria-label="Opciones de respuesta"
+            >
+              ${question.options
+                .map(
+                  (option, index) => `
+                    <button
+                      class="option ${
+                        selected === index ? 'selected' : ''
+                      }"
+                      type="button"
+                      data-option="${index}"
+                      aria-pressed="${selected === index}"
+                    >
+                      <span class="emoji" aria-hidden="true">
+                        ${option[0]}
+                      </span>
+
+                      <span>${option[1]}</span>
+                    </button>
+                  `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          ${footer()}
+        `;
+      }
+
+      function result() {
+        return `
+          ${header(100)}
+
+          <section class="content result">
+            <h2>
+              ¿Por qué AHORA es el momento perfecto para comenzar?
+            </h2>
+
+            <img
+              src="https://media.inlead.cloud/uploads/39360/2025-11-30/lg-IhkTm-chatgpt-image-30-11-2025-18-30-06.png"
+              alt="Interés por las velas aromáticas"
+              loading="lazy"
+            >
+
+            <div class="bullet-list">
+              <div class="bullet">
+                📈 El mercado de velas crece un 15% al año en varios países
+              </div>
+
+              <div class="bullet">
+                🕯️ Las velas aromáticas son uno de los productos más vendidos
+                en decoración, regalos y aromaterapia.
+              </div>
+
+              <div class="bullet">
+                💰 Miles de mujeres están generando ingresos desde casa —
+                sin experiencia previa.
+              </div>
+            </div>
+
+            <h2 class="mini-title">
+              Lo que hace que las velas aromáticas sean irresistibles:
+            </h2>
+
+            <img
+              src="https://media.inlead.cloud/uploads/39360/2025-11-24/lg-DjQVD-md-bkq8a-c443f7f92d0b3405bd793af66a35133a.jpg"
+              alt="Velas artesanales"
+              loading="lazy"
+            >
+
+            <div class="bullet-list">
+              <div class="bullet">✅ Bajo costo de producción</div>
+              <div class="bullet">✅ Rápidas de hacer</div>
+              <div class="bullet">✅ Alto valor de venta</div>
+              <div class="bullet">
+                ✅ Trabajo desde casa y total flexibilidad
+              </div>
+              <div class="bullet">✅ Demanda infinita</div>
+            </div>
+
+            <p>
+              El método te enseña a producir, vender y comenzar desde cero
+              con materiales simples y una oportunidad real de generar ingresos.
+            </p>
+
+            <button
+              class="primary"
+              type="button"
+              data-action="finish"
+            >
+              Continuar
+            </button>
+          </section>
+
+          ${footer()}
+        `;
+      }
+
+      function render() {
+        app.innerHTML =
+          screen === 'intro'
+            ? intro()
+            : screen === 'quiz'
+              ? quiz()
+              : result();
+
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+
+      app.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-option]');
+
+        if (option) {
+          selected = Number(option.dataset.option);
+          option.classList.add('selected');
+
+          window.setTimeout(() => {
+            if (step < questions.length - 1) {
+              step += 1;
+              selected = null;
+              render();
+            } else {
+              screen = 'result';
+              selected = null;
+              render();
+            }
+          }, 140);
+
+          return;
+        }
+
+        const action = event.target.closest('[data-action]')?.dataset.action;
+
+        if (action === 'start') {
+          screen = 'quiz';
+          step = 0;
+          selected = null;
+          render();
+        }
+
+        if (action === 'finish') {
+          window.location.assign(vslUrl);
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
