@@ -269,48 +269,6 @@
 
 
 
-<div id="overlay"></div>
-
-<div id="popup-cookies">
-    <h3>Política de Cookies</h3>
-    <p>Este site usa cookies para personalizar conteúdo e anúncios, fornecer recursos de mídia social e analisar nosso tráfego. Ao clicar em Aceitar, você concorda com o uso de cookies. Para mais informações, por favor visite nossa  <a href="https://pay.cakto.com.br/7jhxby7_1451916" class="close-btn cta" id="close-popup"> Política de Cookies</a>
-             <p></p>
-    
-    <a href="https://pay.cakto.com.br/7jhxby7_1451916" class="close-btn cta" id="close-popup"> <button onclick="aceitarCookies()">Aceitar</button></a>
-             <p></p>
-</div>
-
-<script>
-    window.onload = function() {
-        // Mostrar popup apenas se o usuário não tiver aceitado ainda
-        if (!localStorage.getItem("cookiesAceitos")) {
-            document.getElementById("popup-cookies").style.display = "block";
-            document.getElementById("overlay").style.display = "block";
-            document.getElementById("conteudo").classList.add("blur");
-        }
-    }
-
-    function aceitarCookies() {
-        // Salva que o usuário aceitou cookies
-        localStorage.setItem("cookiesAceitos", "true");
-
-        // Fecha o pop-up com animação
-        const popup = document.getElementById("popup-cookies");
-        popup.classList.add("fade-out");
-        document.getElementById("overlay").style.display = "none";
-
-        setTimeout(() => {
-            popup.style.display = "none";
-            document.getElementById("conteudo").classList.remove("blur");
-
-            // Redireciona para o link desejado
-            window.location.href = "https://pay.cakto.com.br/7jhxby7_1451916"; // <--- Coloque seu link aqui
-        }, 400);
-    }
-
-    // Fechar clicando no overlay
-    document.getElementById("overlay").onclick = aceitarCookies;
-</script>
 
 </body>
 </html>
