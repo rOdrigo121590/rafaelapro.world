@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+
+<!-- GetResponse Analytics -->
+  <script type="text/javascript">
+      
+  (function(m, o, n, t, e, r, _){
+          m['__GetResponseAnalyticsObject'] = e;m[e] = m[e] || function() {(m[e].q = m[e].q || []).push(arguments)};
+          r = o.createElement(n);_ = o.getElementsByTagName(n)[0];r.async = 1;r.src = t;r.setAttribute('crossorigin', 'use-credentials');_.parentNode .insertBefore(r, _);
+      })(window, document, 'script', 'https://an.gr-wcon.com/script/406d879d-1c4d-4fa9-a328-33d59b86b1e8/ga.js', 'GrTracking');
+
+
+  </script>
+  <!-- End GetResponse Analytics -->
+    
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Paloma Amorim quer conversar</title>
@@ -116,11 +129,7 @@
         <h1>Paloma Amorim ¿Quieres conversar? </h1>
         <p class="lead">Abre la conversación para responder.</p>
 
-        <div class="cta">
-          <button id="enter-btn" class="btn" aria-label="Abrir conversa">Abrir conversación.</button>
-        </div>
-      </div>
-    </section>
+        <getresponse-form form-id="b8204c8f-fca4-4660-9e4a-151a40d5f8c6" e="1"></getresponse-form>
 
     <footer>© <span id="y"></span> Conversación privada.</footer>
   </div>
@@ -132,6 +141,9 @@
   </div>
 
   <script>
+
+
+
     /* ================== CONFIG ================== */
     const DEST_URL = "https://pay.cakto.com.br/7jhxby7_1451916";  // <-- TROQUE AQUI
     const qs = location.search;
